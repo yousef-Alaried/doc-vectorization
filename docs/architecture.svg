@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="815" viewBox="0 0 1200 815" role="img" aria-labelledby="title desc"><title id="title">Document intelligence architecture</title><desc id="desc">The reader uses FastAPI. Background ingestion and authorized search share versioned storage. PostgreSQL controls publication and access. Qdrant retrieves dense and sparse passages.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#526d71" stroke-width="1.6" /></marker></defs>
+<rect x="0" y="0" width="1200" height="815" rx="0" fill="#f6f5ef" stroke="none" stroke-width="1.6" />
+<rect x="0" y="0" width="1200" height="139" rx="0" fill="#152e36" stroke="none" stroke-width="1.6" />
+<text x="40" y="31" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" fill="#91dacf">ADAPTIVE DOCUMENT INTELLIGENCE   /   V3</text>
+<text x="40" y="79" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="43" fill="#ffffff">Document intelligence architecture</text>
+<text x="41" y="115" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="21" fill="#d6e8e5">Local extraction, structure recognition, and search across Arabic and English collections.</text>
+<rect x="40" y="164" width="336" height="104" rx="10" fill="#ffffff" stroke="#bdcbca" stroke-width="1.6" />
+<text x="60" y="196" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="24" fill="#152e36">Reader interface</text>
+<text x="60" y="226" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="19" fill="#405a61">Upload and review documents</text>
+<text x="60" y="250" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="19" fill="#405a61">Ask a question or open a citation</text>
+<path d="M377 214 H455" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<rect x="462" y="164" width="698" height="104" rx="10" fill="#e3eeea" stroke="#87aea6" stroke-width="1.6" />
+<text x="484" y="196" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="25" fill="#06675c">FastAPI</text>
+<text x="484" y="225" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="20" fill="#152e36">Authenticates readers and editors, checks workspace access,</text>
+<text x="484" y="250" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="20" fill="#152e36">and serves job status, search results, and evidence previews.</text>
+<path d="M810 269 V298 H310 V324" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<path d="M810 298 H886 V324" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<rect x="40" y="333" width="546" height="201" rx="10" fill="#ffffff" stroke="#bdcbca" stroke-width="1.6" />
+<rect x="41" y="345" width="5" height="175" rx="2" fill="#06675c" stroke="none" stroke-width="1.6" />
+<text x="63" y="365" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="14" fill="#06675c">BACKGROUND WORK</text>
+<text x="63" y="402" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="29" fill="#152e36">Document worker</text>
+<text x="63" y="438" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="20" fill="#405a61">Read native text and OCR individual image regions.</text>
+<text x="63" y="470" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="20" fill="#405a61">Recover sections, reading order, and metadata.</text>
+<text x="63" y="502" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="20" fill="#405a61">Stage BGE-M3 and BM25 vectors with anchors.</text>
+<rect x="614" y="333" width="546" height="201" rx="10" fill="#ffffff" stroke="#bdcbca" stroke-width="1.6" />
+<rect x="615" y="345" width="5" height="175" rx="2" fill="#245784" stroke="none" stroke-width="1.6" />
+<text x="637" y="365" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="14" fill="#245784">REQUEST HANDLING</text>
+<text x="637" y="402" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="29" fill="#152e36">Search and evidence</text>
+<text x="637" y="438" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="20" fill="#405a61">Route lookup, summary, and comparison requests.</text>
+<text x="637" y="470" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="20" fill="#405a61">Fuse Qdrant results and rerank across languages.</text>
+<text x="637" y="502" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="20" fill="#405a61">Check claims and grants before releasing answers.</text>
+<path d="M310 535 V567" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<path d="M886 535 V567" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<rect x="40" y="575" width="1120" height="191" rx="10" fill="#e8ece8" stroke="#b8c7c2" stroke-width="1.6" />
+<text x="60" y="606" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" fill="#405a61">LOCAL DATA SERVICES</text>
+<path d="M326 625 V743" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" />
+<path d="M607 625 V743" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" />
+<path d="M881 625 V743" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" />
+<text x="60" y="650" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="24" fill="#152e36">PostgreSQL</text>
+<text x="60" y="681" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="19" fill="#405a61">Grants, revisions, jobs,</text>
+<text x="60" y="706" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="19" fill="#405a61">anchors, and active</text>
+<text x="60" y="731" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="19" fill="#405a61">attempt pointers.</text>
+<text x="346" y="650" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="24" fill="#152e36">Qdrant</text>
+<text x="346" y="681" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="19" fill="#405a61">Dense BGE-M3 and</text>
+<text x="346" y="706" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="19" fill="#405a61">sparse BM25 vectors</text>
+<text x="346" y="731" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="19" fill="#405a61">with shared filters.</text>
+<text x="627" y="650" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="24" fill="#152e36">Private files</text>
+<text x="627" y="681" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="19" fill="#405a61">Original documents,</text>
+<text x="627" y="706" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="19" fill="#405a61">page images, and</text>
+<text x="627" y="731" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="19" fill="#405a61">evidence crops.</text>
+<text x="901" y="650" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="24" fill="#152e36">Redis</text>
+<text x="901" y="681" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="19" fill="#405a61">Separate instances for</text>
+<text x="901" y="706" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="19" fill="#405a61">Celery delivery and</text>
+<text x="901" y="731" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="19" fill="#405a61">exact answer caching.</text>
+<text x="41" y="795" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="18" fill="#405a61">PostgreSQL publishes the active revision. A partially indexed replacement stays hidden from search.</text></svg>

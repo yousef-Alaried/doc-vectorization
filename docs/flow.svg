@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1075" viewBox="0 0 1400 1075" role="img" aria-labelledby="title desc"><title id="title">Document processing and search</title><desc id="desc">Two independent flows. The ingest path extracts native text or applies OCR, merges regions, recovers structure and indexes passages. Search handles exact cache hits, unsupported claims and permission changes.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#526d71" stroke-width="1.6" /></marker></defs>
+<rect x="0" y="0" width="1400" height="1075" rx="0" fill="#f6f5ef" stroke="none" stroke-width="1.6" />
+<rect x="0" y="0" width="1400" height="139" rx="0" fill="#152e36" stroke="none" stroke-width="1.6" />
+<text x="40" y="31" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" fill="#91dacf">ADAPTIVE DOCUMENT INTELLIGENCE   /   V3</text>
+<text x="40" y="79" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="43" fill="#ffffff">Document processing and search</text>
+<text x="41" y="115" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="21" fill="#d6e8e5">How mixed-content files become searchable passages, and how those passages support an answer.</text>
+<path d="M700 165 V1027" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" />
+<text x="36" y="199" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="34" fill="#06675c">Document processing</text>
+<text x="36" y="232" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="20" fill="#405a61">Extract text and structure from each source region.</text>
+<text x="731" y="199" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="34" fill="#245784">Question answering</text>
+<text x="731" y="232" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="20" fill="#405a61">Every released answer refers to evidence the reader can open.</text>
+<rect x="36" y="264" width="337" height="88" rx="8" fill="#ffffff" stroke="#b3c3bf" stroke-width="1.6" />
+<text x="52" y="297" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="21" fill="#06675c">Accept upload</text>
+<text x="52" y="327" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="17" fill="#405a61">Check identity, scope, and file limits.</text>
+<rect x="36" y="399" width="337" height="88" rx="8" fill="#e5eeea" stroke="#b3c3bf" stroke-width="1.6" />
+<path d="M52 417 l6 -6 6 6 -6 6 z" fill="#06675c" />
+<text x="74" y="432" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="21" fill="#06675c">Usable text layer?</text>
+<text x="52" y="462" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="17" fill="#405a61">Inspect each page or embedded region.</text>
+<rect x="36" y="534" width="337" height="88" rx="8" fill="#ffffff" stroke="#b3c3bf" stroke-width="1.6" />
+<text x="52" y="567" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="21" fill="#06675c">Merge in reading order</text>
+<text x="52" y="597" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="17" fill="#405a61">Combine native text and OCR blocks.</text>
+<rect x="36" y="669" width="337" height="88" rx="8" fill="#e5eeea" stroke="#b3c3bf" stroke-width="1.6" />
+<path d="M52 687 l6 -6 6 6 -6 6 z" fill="#06675c" />
+<text x="74" y="702" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="21" fill="#06675c">Text legible?</text>
+<text x="52" y="732" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="17" fill="#405a61">Check OCR words and source regions.</text>
+<rect x="36" y="804" width="337" height="88" rx="8" fill="#ffffff" stroke="#b3c3bf" stroke-width="1.6" />
+<text x="52" y="837" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="21" fill="#06675c">Extract structure</text>
+<text x="52" y="867" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="17" fill="#405a61">Build outline and validate metadata.</text>
+<rect x="36" y="939" width="337" height="88" rx="8" fill="#d9eee7" stroke="#b3c3bf" stroke-width="1.6" />
+<text x="52" y="972" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="21" fill="#06675c">Index and publish</text>
+<text x="52" y="1002" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="17" fill="#405a61">Verify attempt, then switch visibility.</text>
+<path d="M204.5 353 V394" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<path d="M204.5 488 V529" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<path d="M204.5 623 V664" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<path d="M204.5 758 V799" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<path d="M204.5 893 V934" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<text x="214.5" y="512" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="15" fill="#405a61">yes · read native text</text>
+<path d="M553.0 488 V578 H379" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<path d="M373 442 H433" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<text x="380" y="433" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="14" fill="#405a61">no</text>
+<rect x="438" y="399" width="230" height="88" rx="8" fill="#ffffff" stroke="#b3c3bf" stroke-width="1.6" />
+<text x="454" y="432" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="21" fill="#06675c">OCR region</text>
+<text x="454" y="462" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="17" fill="#405a61">Rejoin at merge below.</text>
+<path d="M373 712 H433" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<text x="380" y="703" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="14" fill="#405a61">no</text>
+<rect x="438" y="669" width="230" height="88" rx="8" fill="#fcf1dc" stroke="#b3c3bf" stroke-width="1.6" />
+<text x="454" y="702" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="21" fill="#875319">Review region</text>
+<text x="454" y="732" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="17" fill="#405a61">Correct or mark unreadable.</text>
+<rect x="731" y="264" width="337" height="88" rx="8" fill="#ffffff" stroke="#b3c3bf" stroke-width="1.6" />
+<text x="747" y="297" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="21" fill="#245784">Resolve scope</text>
+<text x="747" y="327" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="17" fill="#405a61">Read grants and active revisions.</text>
+<rect x="731" y="399" width="337" height="88" rx="8" fill="#e5eeea" stroke="#b3c3bf" stroke-width="1.6" />
+<path d="M747 417 l6 -6 6 6 -6 6 z" fill="#245784" />
+<text x="769" y="432" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="21" fill="#245784">Exact cache hit?</text>
+<text x="747" y="462" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="17" fill="#405a61">Match request, scope, and versions.</text>
+<rect x="731" y="534" width="337" height="88" rx="8" fill="#ffffff" stroke="#b3c3bf" stroke-width="1.6" />
+<text x="747" y="567" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="21" fill="#245784">Route, retrieve, rerank</text>
+<text x="747" y="597" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="17" fill="#405a61">Scope lookup, summary, or comparison.</text>
+<rect x="731" y="669" width="337" height="88" rx="8" fill="#e5eeea" stroke="#b3c3bf" stroke-width="1.6" />
+<path d="M747 687 l6 -6 6 6 -6 6 z" fill="#245784" />
+<text x="769" y="702" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="21" fill="#245784">Support verified?</text>
+<text x="747" y="732" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="17" fill="#405a61">Buffer draft. Check claims and anchors.</text>
+<rect x="731" y="804" width="337" height="88" rx="8" fill="#e5eeea" stroke="#b3c3bf" stroke-width="1.6" />
+<path d="M747 822 l6 -6 6 6 -6 6 z" fill="#245784" />
+<text x="769" y="837" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="21" fill="#245784">Scope still current?</text>
+<text x="747" y="867" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="17" fill="#405a61">Recheck revisions and permissions.</text>
+<rect x="731" y="939" width="337" height="88" rx="8" fill="#e5eff8" stroke="#b3c3bf" stroke-width="1.6" />
+<text x="747" y="972" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="21" fill="#245784">Return result</text>
+<text x="747" y="1002" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="17" fill="#405a61">Release outcome and authorized links.</text>
+<path d="M899.5 353 V394" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<path d="M899.5 488 V529" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<path d="M899.5 623 V664" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<path d="M899.5 758 V799" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<path d="M899.5 893 V934" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<path d="M1068 442 H1128" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<text x="1075" y="433" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="14" fill="#405a61">yes</text>
+<rect x="1133" y="399" width="230" height="88" rx="8" fill="#e5eff8" stroke="#b3c3bf" stroke-width="1.6" />
+<text x="1149" y="432" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="21" fill="#245784">Cached result</text>
+<text x="1149" y="462" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="17" fill="#405a61">Jump to the scope check.</text>
+<path d="M1068 712 H1128" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<text x="1075" y="703" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="14" fill="#405a61">no</text>
+<rect x="1133" y="669" width="230" height="88" rx="8" fill="#fcf1dc" stroke="#b3c3bf" stroke-width="1.6" />
+<text x="1149" y="702" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="21" fill="#875319">Review or abstain</text>
+<text x="1149" y="732" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="17" fill="#405a61">Recheck scope to release.</text>
+<path d="M1068 847 H1128" fill="none" stroke="#526d71" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" marker-end="url(#arr)" />
+<text x="1075" y="838" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="14" fill="#405a61">stale</text>
+<rect x="1133" y="804" width="230" height="88" rx="8" fill="#fcf1dc" stroke="#b3c3bf" stroke-width="1.6" />
+<text x="1149" y="837" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="21" fill="#875319">Refresh scope</text>
+<text x="1149" y="867" font-family="Inter, Liberation Sans, Arial, sans-serif" font-weight="400" font-size="17" fill="#405a61">Retry once, then conflict.</text></svg>
