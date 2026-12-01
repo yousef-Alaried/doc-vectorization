@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2400" width="1200" height="2400" style="background:#0a0a0a; font-family: system-ui, -apple-system, sans-serif;">
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#444440" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#906010" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#1a6a48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#4040a0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#802818" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- ===================== TITLE ===================== -->
+  <text x="600" y="52" text-anchor="middle" font-size="28" font-weight="700" fill="#f0f0ee">Adaptive Document Intelligence System</text>
+  <text x="600" y="80" text-anchor="middle" font-size="15" fill="#a0a09a">Full architecture · A to Z · Ollama local · Request tracing included</text>
+  <line x1="80" y1="96" x2="1120" y2="96" stroke="#2a2a28" stroke-width="1"/>
+
+  <!-- ===================== SECTION A: INGESTION PATH ===================== -->
+  <!-- Section label -->
+  <rect x="30" y="116" width="18" height="180" rx="4" fill="#001a12"/>
+  <text x="39" y="210" text-anchor="middle" font-size="11" font-weight="600" fill="#1ab885" transform="rotate(-90,39,210)">INGESTION</text>
+
+  <!-- [A1] User Upload -->
+  <rect x="80" y="116" width="1040" height="60" rx="10" fill="#141414" stroke="#2a2a28" stroke-width="1"/>
+  <text x="600" y="140" text-anchor="middle" font-size="15" font-weight="600" fill="#f0f0ee">A · User uploads file</text>
+  <text x="600" y="160" text-anchor="middle" font-size="12" fill="#a0a09a">HTTP POST /upload  →  FastAPI receives multipart form  →  assigns trace_id (UUID)  →  returns 202 Accepted immediately</text>
+
+  <!-- arrow down -->
+  <line x1="600" y1="176" x2="600" y2="200" stroke="#444440" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- [A2] Job Queue -->
+  <rect x="80" y="200" width="1040" height="60" rx="10" fill="#1f1800" stroke="#906010" stroke-width="1"/>
+  <text x="600" y="224" text-anchor="middle" font-size="15" font-weight="600" fill="#f0a830">B · Celery + Redis job queue</text>
+  <text x="600" y="244" text-anchor="middle" font-size="12" fill="#d4880a">task: process_document(file_path, trace_id)  →  Redis stores task state  →  worker picks up async  →  slow PDFs never block API</text>
+
+  <line x1="600" y1="260" x2="600" y2="284" stroke="#444440" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- [A3] File type detection -->
+  <rect x="80" y="284" width="500" height="66" rx="10" fill="#001a12" stroke="#1a6a48" stroke-width="1"/>
+  <text x="330" y="308" text-anchor="middle" font-size="14" font-weight="600" fill="#5ddba8">C · File type detection</text>
+  <text x="330" y="326" text-anchor="middle" font-size="12" fill="#1ab885">python-magic (reads magic bytes, not extension)</text>
+  <text x="330" y="342" text-anchor="middle" font-size="11" fill="#1ab885">→ .docx / .pdf / .png / .jpg / .tiff</text>
+
+  <!-- SHA256 dedup check -->
+  <rect x="620" y="284" width="500" height="66" rx="10" fill="#001a12" stroke="#1a6a48" stroke-width="1"/>
+  <text x="870" y="308" text-anchor="middle" font-size="14" font-weight="600" fill="#5ddba8">D · Dedup fingerprint</text>
+  <text x="870" y="326" text-anchor="middle" font-size="12" fill="#1ab885">SHA-256 hash of raw bytes  →  check Redis/DB cache</text>
+  <text x="870" y="342" text-anchor="middle" font-size="11" fill="#1ab885">→ if seen: skip ingestion, return existing doc_id</text>
+
+  <!-- arrows from A2 to C and D -->
+  <path d="M450 260 L330 284" fill="none" stroke="#444440" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M750 260 L870 284" fill="none" stroke="#444440" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- arrows from C and D down to E -->
+  <path d="M330 350 L330 394 L580 394" fill="none" stroke="#1a6a48" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+  <path d="M870 350 L870 394 L620 394" fill="none" stroke="#1a6a48" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+  <!-- [E] Branch: text layer or OCR -->
+  <!-- Left branch: has text -->
+  <rect x="80" y="394" width="480" height="66" rx="10" fill="#001a12" stroke="#1a6a48" stroke-width="1"/>
+  <text x="320" y="418" text-anchor="middle" font-size="14" font-weight="600" fill="#5ddba8">E1 · Direct text extraction</text>
+  <text x="320" y="436" text-anchor="middle" font-size="12" fill="#1ab885">PDFPlumber → preserves table layout &amp; columns</text>
+  <text x="320" y="452" text-anchor="middle" font-size="11" fill="#1ab885">python-docx → paragraphs, headings, tables</text>
+
+  <!-- Right branch: image/scanned -->
+  <rect x="640" y="394" width="480" height="66" rx="10" fill="#001a12" stroke="#1a6a48" stroke-width="1"/>
+  <text x="880" y="418" text-anchor="middle" font-size="14" font-weight="600" fill="#5ddba8">E2 · OCR pipeline</text>
+  <text x="880" y="436" text-anchor="middle" font-size="12" fill="#1ab885">OpenCV: deskew, denoise, threshold, resize</text>
+  <text x="880" y="452" text-anchor="middle" font-size="11" fill="#1ab885">Tesseract: lang=ara+eng → text + confidence[]</text>
+
+  <!-- [F] OCR Quality Gate (only on right branch) -->
+  <line x1="880" y1="460" x2="880" y2="484" stroke="#1a6a48" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+  <rect x="640" y="484" width="480" height="58" rx="10" fill="#1f1800" stroke="#906010" stroke-width="1"/>
+  <text x="880" y="506" text-anchor="middle" font-size="14" font-weight="600" fill="#f0a830">F · OCR quality gate</text>
+  <text x="880" y="522" text-anchor="middle" font-size="12" fill="#d4880a">avg confidence &lt; 70%  →  flag WARN, log to structlog</text>
+  <text x="880" y="538" text-anchor="middle" font-size="11" fill="#d4880a">retry with higher DPI preprocessing  →  if still fails: reject</text>
+
+  <!-- merge both branches into G -->
+  <path d="M320 460 L320 562 L570 562" fill="none" stroke="#1a6a48" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+  <path d="M880 542 L880 562 L630 562" fill="none" stroke="#906010" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+
+  <!-- [G] Clean + Normalize -->
+  <rect x="80" y="562" width="1040" height="66" rx="10" fill="#0f0e2a" stroke="#4040a0" stroke-width="1"/>
+  <text x="600" y="586" text-anchor="middle" font-size="15" font-weight="600" fill="#c8c4f8">G · Clean + normalize text</text>
+  <text x="600" y="604" text-anchor="middle" font-size="12" fill="#9088e8">Unicode normalize (NFC)  ·  RTL/LTR markers  ·  Arabic diacritic normalization  ·  strip headers/footers/page numbers</text>
+  <text x="600" y="620" text-anchor="middle" font-size="11" fill="#9088e8">deduplicate whitespace  ·  remove null bytes  ·  fix encoding mojibake  →  clean_text: str</text>
+
+  <line x1="600" y1="628" x2="600" y2="652" stroke="#4040a0" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+
+  <!-- [H] Language detection -->
+  <rect x="80" y="652" width="480" height="58" rx="10" fill="#0f0e2a" stroke="#4040a0" stroke-width="1"/>
+  <text x="320" y="674" text-anchor="middle" font-size="14" font-weight="600" fill="#c8c4f8">H · Language detection</text>
+  <text x="320" y="692" text-anchor="middle" font-size="12" fill="#9088e8">langdetect on first 1000 chars  →  lang: "ar" | "en" | "mixed"</text>
+  <text x="320" y="708" text-anchor="middle" font-size="11" fill="#9088e8">routes to correct embedding model downstream</text>
+
+  <!-- [H2] Image extraction side track -->
+  <rect x="620" y="652" width="500" height="58" rx="10" fill="#0f0e2a" stroke="#4040a0" stroke-width="1"/>
+  <text x="870" y="674" text-anchor="middle" font-size="14" font-weight="600" fill="#c8c4f8">H2 · Embedded image extract</text>
+  <text x="870" y="692" text-anchor="middle" font-size="12" fill="#9088e8">pdfplumber / python-docx → extract images</text>
+  <text x="870" y="708" text-anchor="middle" font-size="11" fill="#9088e8">each image → OCR pipeline (E2) → merged back</text>
+
+  <path d="M480 710 L870 710 L870 728" fill="none" stroke="#4040a0" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- arrows H and H2 down to I -->
+  <path d="M320 710 L320 742 L570 742" fill="none" stroke="#4040a0" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+
+  <!-- ===================== SECTION B: OLLAMA PROCESSING ===================== -->
+  <rect x="30" y="742" width="18" height="320" rx="4" fill="#1f1800"/>
+  <text x="39" y="910" text-anchor="middle" font-size="11" font-weight="600" fill="#d4880a" transform="rotate(-90,39,910)">OLLAMA · LOCAL AI</text>
+
+  <!-- [I] Ollama Structure Extraction -->
+  <rect x="80" y="742" width="1040" height="80" rx="10" fill="#1f1800" stroke="#906010" stroke-width="1.5"/>
+  <text x="600" y="766" text-anchor="middle" font-size="15" font-weight="600" fill="#fac060">I · Structure extraction — Ollama (mistral / llama3)</text>
+  <text x="600" y="786" text-anchor="middle" font-size="12" fill="#d4880a">POST http://localhost:11434/api/generate  ·  model: mistral  ·  stream: false</text>
+  <text x="600" y="804" text-anchor="middle" font-size="12" fill="#d4880a">prompt: "Extract JSON: {title, date, author, language, summary, key_entities[], doc_type}"</text>
+  <text x="600" y="820" text-anchor="middle" font-size="11" fill="#c07010">timeout: 30s  ·  retry once on malformed JSON  ·  fallback: regex rules for known doc formats</text>
+
+  <line x1="600" y1="822" x2="600" y2="846" stroke="#906010" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+
+  <!-- [J] Pydantic validation -->
+  <rect x="80" y="846" width="1040" height="58" rx="10" fill="#0f0e2a" stroke="#4040a0" stroke-width="1"/>
+  <text x="600" y="868" text-anchor="middle" font-size="14" font-weight="600" fill="#c8c4f8">J · Pydantic validation + schema enforcement</text>
+  <text x="600" y="886" text-anchor="middle" font-size="12" fill="#9088e8">DocumentSchema(title, date, author, lang, summary, entities, doc_type, quality_score)</text>
+  <text x="600" y="902" text-anchor="middle" font-size="11" fill="#9088e8">ValidationError → retry Ollama with corrected prompt (max 2 retries) → log failure + partial store</text>
+
+  <line x1="600" y1="904" x2="600" y2="928" stroke="#4040a0" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+
+  <!-- [K] Semantic Chunking -->
+  <rect x="80" y="928" width="1040" height="66" rx="10" fill="#0f0e2a" stroke="#4040a0" stroke-width="1"/>
+  <text x="600" y="952" text-anchor="middle" font-size="15" font-weight="600" fill="#c8c4f8">K · Semantic chunking</text>
+  <text x="600" y="970" text-anchor="middle" font-size="12" fill="#9088e8">split on sentence boundary (spaCy sentencizer)  ·  max 256 tokens  ·  64-token overlap between chunks</text>
+  <text x="600" y="986" text-anchor="middle" font-size="11" fill="#9088e8">each chunk tagged: {chunk_id, doc_id, position, lang, text}  →  List[Chunk]</text>
+
+  <line x1="600" y1="994" x2="600" y2="1018" stroke="#906010" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+
+  <!-- [L] Embedding via Ollama -->
+  <rect x="80" y="1018" width="1040" height="76" rx="10" fill="#1f1800" stroke="#906010" stroke-width="1.5"/>
+  <text x="600" y="1042" text-anchor="middle" font-size="15" font-weight="600" fill="#fac060">L · Embedding — Ollama (nomic-embed-text)</text>
+  <text x="600" y="1062" text-anchor="middle" font-size="12" fill="#d4880a">POST http://localhost:11434/api/embeddings  ·  model: nomic-embed-text</text>
+  <text x="600" y="1080" text-anchor="middle" font-size="12" fill="#d4880a">EN → nomic-embed-text  ·  AR+EN mixed → multilingual-e5 (sentence-transformers local)  ·  batched 32 chunks/call</text>
+  <text x="600" y="1094" text-anchor="middle" font-size="11" fill="#c07010">returns float[768]  ·  normalize L2  ·  attach metadata dict</text>
+
+  <line x1="600" y1="1094" x2="600" y2="1118" stroke="#1a6a48" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+  <!-- ===================== SECTION C: STORAGE ===================== -->
+  <rect x="30" y="1118" width="18" height="160" rx="4" fill="#0d1a06"/>
+  <text x="39" y="1200" text-anchor="middle" font-size="11" font-weight="600" fill="#72b830" transform="rotate(-90,39,1200)">STORAGE</text>
+
+  <!-- [M] Qdrant store -->
+  <rect x="80" y="1118" width="680" height="76" rx="10" fill="#0d1a06" stroke="#2a5010" stroke-width="1"/>
+  <text x="420" y="1142" text-anchor="middle" font-size="14" font-weight="600" fill="#8fd45a">M · Vector store — Qdrant (local Docker)</text>
+  <text x="420" y="1162" text-anchor="middle" font-size="12" fill="#72b830">collection: documents  ·  vector: float[768]  ·  distance: Cosine</text>
+  <text x="420" y="1178" text-anchor="middle" font-size="12" fill="#72b830">payload: {doc_id, chunk_id, lang, source, date, quality_score, text}</text>
+
+  <!-- [M2] BM25 index -->
+  <rect x="800" y="1118" width="320" height="76" rx="10" fill="#0d1a06" stroke="#2a5010" stroke-width="1"/>
+  <text x="960" y="1142" text-anchor="middle" font-size="14" font-weight="600" fill="#8fd45a">M2 · BM25 index</text>
+  <text x="960" y="1162" text-anchor="middle" font-size="12" fill="#72b830">rank_bm25 in-memory index</text>
+  <text x="960" y="1178" text-anchor="middle" font-size="12" fill="#72b830">rebuilt on each ingestion batch</text>
+
+  <path d="M760 1118 L800 1156 L800 1118" fill="none" stroke="#2a5010" stroke-width="1"/>
+
+  <!-- [N] SQLite metadata -->
+  <rect x="80" y="1218" width="480" height="58" rx="10" fill="#0d1a06" stroke="#2a5010" stroke-width="1"/>
+  <text x="320" y="1240" text-anchor="middle" font-size="14" font-weight="600" fill="#8fd45a">N · SQLite metadata store</text>
+  <text x="320" y="1258" text-anchor="middle" font-size="12" fill="#72b830">docs(id, path, hash, status, lang, created_at, quality_score)</text>
+  <text x="320" y="1274" text-anchor="middle" font-size="11" fill="#72b830">chunks(id, doc_id, position, token_count)</text>
+
+  <!-- [N2] structlog -->
+  <rect x="620" y="1218" width="500" height="58" rx="10" fill="#0d1a06" stroke="#2a5010" stroke-width="1"/>
+  <text x="870" y="1240" text-anchor="middle" font-size="14" font-weight="600" fill="#8fd45a">N2 · Structured logging (structlog)</text>
+  <text x="870" y="1258" text-anchor="middle" font-size="12" fill="#72b830">every step emits: {trace_id, step, duration_ms, status}</text>
+  <text x="870" y="1274" text-anchor="middle" font-size="11" fill="#72b830">errors include: doc_id, chunk_id, model, error_type</text>
+
+  <!-- arrows from M to N and N2 -->
+  <path d="M420 1194 L320 1218" fill="none" stroke="#2a5010" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+  <path d="M600 1194 L870 1218" fill="none" stroke="#2a5010" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+  <!-- divider -->
+  <line x1="80" y1="1300" x2="1120" y2="1300" stroke="#2a2a28" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="600" y="1322" text-anchor="middle" font-size="13" font-weight="600" fill="#777770">— QUERY / RAG RUNTIME —</text>
+
+  <!-- ===================== SECTION D: QUERY RUNTIME ===================== -->
+  <rect x="30" y="1334" width="18" height="820" rx="4" fill="#1a0c08"/>
+  <text x="39" y="1760" text-anchor="middle" font-size="11" font-weight="600" fill="#e06040" transform="rotate(-90,39,1760)">QUERY RUNTIME · RAG</text>
+
+  <!-- [O] User Query -->
+  <rect x="80" y="1334" width="1040" height="58" rx="10" fill="#141414" stroke="#2a2a28" stroke-width="1"/>
+  <text x="600" y="1357" text-anchor="middle" font-size="15" font-weight="600" fill="#f0f0ee">O · User sends query</text>
+  <text x="600" y="1375" text-anchor="middle" font-size="12" fill="#a0a09a">POST /search  {query: str, top_k: int, filters?: {lang, date_range, doc_type}}  →  FastAPI assigns query_trace_id</text>
+
+  <line x1="600" y1="1392" x2="600" y2="1416" stroke="#444440" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- [P] Redis semantic cache -->
+  <rect x="80" y="1416" width="1040" height="58" rx="10" fill="#1f1800" stroke="#906010" stroke-width="1"/>
+  <text x="600" y="1438" text-anchor="middle" font-size="14" font-weight="600" fill="#f0a830">P · Redis semantic cache check</text>
+  <text x="600" y="1456" text-anchor="middle" font-size="12" fill="#d4880a">embed query → cosine sim against cached queries  ·  threshold &gt; 0.97 → cache HIT → return instantly (0ms LLM cost)</text>
+  <text x="600" y="1470" text-anchor="middle" font-size="11" fill="#c07010">cache MISS → continue pipeline  ·  TTL: 1 hour  ·  key: SHA256(query+filters)</text>
+
+  <line x1="600" y1="1474" x2="600" y2="1498" stroke="#906010" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+
+  <!-- [Q] Query rewrite via Ollama -->
+  <rect x="80" y="1498" width="1040" height="70" rx="10" fill="#1f1800" stroke="#906010" stroke-width="1.5"/>
+  <text x="600" y="1520" text-anchor="middle" font-size="15" font-weight="600" fill="#fac060">Q · Query rewrite — Ollama (mistral)</text>
+  <text x="600" y="1540" text-anchor="middle" font-size="12" fill="#d4880a">prompt: "Rewrite this query into 2–3 richer search variants covering synonyms and related terms. Return JSON array."</text>
+  <text x="600" y="1558" text-anchor="middle" font-size="12" fill="#d4880a">original + variants → used in parallel retrieval  ·  skip if query &gt; 80 chars (already specific)</text>
+
+  <line x1="600" y1="1568" x2="600" y2="1592" stroke="#444440" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- [R1] and [R2] parallel hybrid search -->
+  <rect x="80" y="1592" width="490" height="70" rx="10" fill="#001a12" stroke="#1a6a48" stroke-width="1"/>
+  <text x="325" y="1616" text-anchor="middle" font-size="14" font-weight="600" fill="#5ddba8">R1 · BM25 keyword search</text>
+  <text x="325" y="1636" text-anchor="middle" font-size="12" fill="#1ab885">rank_bm25.get_scores(tokenized_query)</text>
+  <text x="325" y="1652" text-anchor="middle" font-size="11" fill="#1ab885">top-50 chunks by TF-IDF score  ·  fast, exact term match</text>
+
+  <rect x="630" y="1592" width="490" height="70" rx="10" fill="#001a12" stroke="#1a6a48" stroke-width="1"/>
+  <text x="875" y="1616" text-anchor="middle" font-size="14" font-weight="600" fill="#5ddba8">R2 · Vector search — Qdrant</text>
+  <text x="875" y="1636" text-anchor="middle" font-size="12" fill="#1ab885">embed query → Qdrant.search(vector, top=50)</text>
+  <text x="875" y="1652" text-anchor="middle" font-size="11" fill="#1ab885">filter by lang / doc_type  ·  semantic match</text>
+
+  <!-- fork arrows from Q to R1 and R2 -->
+  <path d="M450 1568 L325 1592" fill="none" stroke="#444440" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M750 1568 L875 1592" fill="none" stroke="#444440" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- merge R1 and R2 into S -->
+  <path d="M325 1662 L325 1700 L570 1700" fill="none" stroke="#1a6a48" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+  <path d="M875 1662 L875 1700 L630 1700" fill="none" stroke="#1a6a48" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+  <!-- [S] RRF Fusion -->
+  <rect x="80" y="1700" width="1040" height="58" rx="10" fill="#0f0e2a" stroke="#4040a0" stroke-width="1"/>
+  <text x="600" y="1722" text-anchor="middle" font-size="15" font-weight="600" fill="#c8c4f8">S · Reciprocal Rank Fusion (RRF)</text>
+  <text x="600" y="1742" text-anchor="middle" font-size="12" fill="#9088e8">score(d) = Σ 1/(k + rank_i(d))  ·  k=60  ·  merge BM25 + vector rankings → unified top-50 list</text>
+
+  <line x1="600" y1="1758" x2="600" y2="1782" stroke="#4040a0" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+
+  <!-- [T] Cross-encoder reranker -->
+  <rect x="80" y="1782" width="1040" height="66" rx="10" fill="#0f0e2a" stroke="#4040a0" stroke-width="1"/>
+  <text x="600" y="1806" text-anchor="middle" font-size="15" font-weight="600" fill="#c8c4f8">T · Cross-encoder reranker</text>
+  <text x="600" y="1826" text-anchor="middle" font-size="12" fill="#9088e8">sentence-transformers: cross-encoder/ms-marco-MiniLM-L-6-v2  ·  runs locally</text>
+  <text x="600" y="1842" text-anchor="middle" font-size="11" fill="#9088e8">score each (query, chunk) pair  ·  top-50 → top-5  ·  ~80ms on CPU  ·  dramatically improves precision</text>
+
+  <line x1="600" y1="1848" x2="600" y2="1872" stroke="#906010" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+
+  <!-- [U] Ollama answer generation -->
+  <rect x="80" y="1872" width="1040" height="80" rx="10" fill="#1f1800" stroke="#906010" stroke-width="1.5"/>
+  <text x="600" y="1896" text-anchor="middle" font-size="15" font-weight="600" fill="#fac060">U · Answer generation — Ollama (mistral / llama3)</text>
+  <text x="600" y="1916" text-anchor="middle" font-size="12" fill="#d4880a">system: "Answer only using the provided context. If not in context, say so."</text>
+  <text x="600" y="1934" text-anchor="middle" font-size="12" fill="#d4880a">user: "{query}\n\nContext:\n{top5_chunks_with_sources}"  ·  POST /api/generate  ·  stream: true → SSE to client</text>
+  <text x="600" y="1950" text-anchor="middle" font-size="11" fill="#c07010">temperature: 0.1  ·  max_tokens: 800  ·  includes chunk source refs in answer</text>
+
+  <line x1="600" y1="1952" x2="600" y2="1976" stroke="#802818" stroke-width="1.5" marker-end="url(#arr-coral)"/>
+
+  <!-- [V] Hallucination guard -->
+  <rect x="80" y="1976" width="1040" height="66" rx="10" fill="#1a0c08" stroke="#802818" stroke-width="1.5"/>
+  <text x="600" y="2000" text-anchor="middle" font-size="15" font-weight="600" fill="#f09060">V · Hallucination guard</text>
+  <text x="600" y="2020" text-anchor="middle" font-size="12" fill="#e06040">for each factual claim in answer: verify sentence overlap with top-5 chunks (cosine &gt; 0.75)</text>
+  <text x="600" y="2036" text-anchor="middle" font-size="11" fill="#e06040">ungrounded claims → flagged with [?]  ·  grounding_score added to response metadata</text>
+
+  <line x1="600" y1="2042" x2="600" y2="2066" stroke="#444440" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- [W] Response + cache write + feedback -->
+  <rect x="80" y="2066" width="1040" height="66" rx="10" fill="#141414" stroke="#2a2a28" stroke-width="1"/>
+  <text x="600" y="2090" text-anchor="middle" font-size="15" font-weight="600" fill="#f0f0ee">W · Return response + cache + feedback</text>
+  <text x="600" y="2110" text-anchor="middle" font-size="12" fill="#a0a09a">response: {answer, sources[], grounding_score, query_trace_id, latency_ms}</text>
+  <text x="600" y="2126" text-anchor="middle" font-size="11" fill="#777770">write to Redis cache (TTL 1h)  ·  log query+result to SQLite for RAGAS eval  ·  thumbs up/down → retrain signal</text>
+
+  <!-- ===================== LEGEND ===================== -->
+  <line x1="80" y1="2158" x2="1120" y2="2158" stroke="#2a2a28" stroke-width="1"/>
+  <text x="600" y="2182" text-anchor="middle" font-size="13" font-weight="600" fill="#777770">Legend</text>
+
+  <!-- legend items -->
+  <rect x="100" y="2196" width="14" height="14" rx="3" fill="#001a12" stroke="#1a6a48" stroke-width="1"/>
+  <text x="122" y="2208" font-size="12" fill="#f0f0ee">Extraction layer</text>
+
+  <rect x="280" y="2196" width="14" height="14" rx="3" fill="#0f0e2a" stroke="#4040a0" stroke-width="1"/>
+  <text x="302" y="2208" font-size="12" fill="#f0f0ee">Processing / chunking</text>
+
+  <rect x="500" y="2196" width="14" height="14" rx="3" fill="#1f1800" stroke="#906010" stroke-width="1.5"/>
+  <text x="522" y="2208" font-size="12" fill="#f0f0ee">Ollama model call (local)</text>
+
+  <rect x="730" y="2196" width="14" height="14" rx="3" fill="#0d1a06" stroke="#2a5010" stroke-width="1"/>
+  <text x="752" y="2208" font-size="12" fill="#f0f0ee">Storage layer</text>
+
+  <rect x="900" y="2196" width="14" height="14" rx="3" fill="#1a0c08" stroke="#802818" stroke-width="1.5"/>
+  <text x="922" y="2208" font-size="12" fill="#f0f0ee">Quality / safety gate</text>
+
+  <!-- request trace IDs callout -->
+  <rect x="100" y="2228" width="1000" height="40" rx="8" fill="#141414" stroke="#2a2a28" stroke-width="1"/>
+  <text x="600" y="2244" text-anchor="middle" font-size="12" font-weight="600" fill="#f0f0ee">Request tracing</text>
+  <text x="600" y="2260" text-anchor="middle" font-size="11" fill="#a0a09a">trace_id (UUID4) assigned at A → passed through every step → logged with structlog → queryable by trace_id for full request replay</text>
+
+  <!-- Ollama model summary -->
+  <rect x="100" y="2284" width="1000" height="40" rx="8" fill="#1f1800" stroke="#906010" stroke-width="1"/>
+  <text x="600" y="2300" text-anchor="middle" font-size="12" font-weight="600" fill="#fac060">Ollama model assignments (all local, no cloud)</text>
+  <text x="600" y="2316" text-anchor="middle" font-size="11" fill="#d4880a">Structure extraction: mistral  ·  Embeddings: nomic-embed-text  ·  Query rewrite: mistral  ·  Answer generation: mistral or llama3  ·  Fallback embeddings: multilingual-e5 (sentence-transformers)</text>
+
+  <!-- footer -->
+  <text x="600" y="2380" text-anchor="middle" font-size="11" fill="#555550">Adaptive Document Intelligence System · Fully local · Ollama-powered · v1.0</text>
+
+</svg>
